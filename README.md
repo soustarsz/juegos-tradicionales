@@ -1,1 +1,1 @@
-# juegos-tradiconales
+# juegos-tradicionales
