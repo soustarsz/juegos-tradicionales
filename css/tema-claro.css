@@ -1,0 +1,59 @@
+/* ===== TEMA CLARO: se activa con <html data-tema="claro"> ===== */
+html[data-tema=claro] {
+    --ora: #b5470a;
+    --mor: #f1e4fb;
+    --mor2: #d9bff0;
+}
+html[data-tema=claro] body {
+    color: #2a1240;
+    background: radial-gradient(circle at 50% 0, #fff6e0, #ffe9cf 45%, #f4d6ea);
+}
+html[data-tema=claro] body::before {
+    opacity: .5;
+}
+html[data-tema=claro] header {
+    background: rgba(255, 248, 238, .96);
+}
+html[data-tema=claro] :is(nav button,.hbtn button) {
+    color: #3b1553;
+}
+html[data-tema=claro] nav button:hover {
+    background: var(--mor2);
+}
+html[data-tema=claro] :is(.info,.stage,.stat,.hito) {
+    background: rgba(255, 255, 255, .82);
+}
+html[data-tema=claro] .card {
+    background: linear-gradient(160deg, #fff, #f3e3fa);
+}
+html[data-tema=claro] .xp {
+    background: rgba(59, 21, 83, .15);
+}
+html[data-tema=claro] .hito::after {
+    border-color: #fff;
+}
+html[data-tema=claro] #toast {
+    color: #fff;
+}
+
+/* --- inicio en tema claro: de día, con sol --- */
+html[data-tema=claro] .escena {
+    background: radial-gradient(ellipse at 75% 45%, rgba(255, 138, 31, .3), transparent 55%), linear-gradient(180deg, #fff4dc, #f6dcf0);
+    box-shadow: 0 0 50px rgba(255, 138, 31, .2);
+}
+html[data-tema=claro] .estrellas {
+    display: none;
+}
+html[data-tema=claro] .luna {
+    background: radial-gradient(circle at 35% 35%, #fff3b0, #ffc83a 60%, #ff9a1f);
+    box-shadow: 0 0 60px 18px rgba(255, 200, 60, .45);
+}
+html[data-tema=claro] .titulo span {
+    background-image: linear-gradient(120deg, #b5470a, #e63e8c 40%, #5e2a84 60%, #b5470a);
+}
+html[data-tema=claro] .sat span {
+    background: rgba(255, 255, 255, .88);
+}
+html[data-tema=claro] .destacado {
+    background: linear-gradient(120deg, rgba(47, 158, 107, .18), rgba(255, 255, 255, .8));
+}

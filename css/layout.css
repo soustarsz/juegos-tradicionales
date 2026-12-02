@@ -1,0 +1,119 @@
+/* ===== ESTRUCTURA: papel picado, barra superior, páginas y columnas ===== */
+.papel {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    height: 34px;
+    z-index: 5;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, var(--nar) 0 36px, var(--mag) 36px 72px, var(--ver) 72px 108px, var(--ora) 108px 144px);
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 97% 100%, 94% 40%, 91% 100%, 88% 40%, 85% 100%, 82% 40%, 79% 100%, 76% 40%, 73% 100%, 70% 40%, 67% 100%, 64% 40%, 61% 100%, 58% 40%, 55% 100%, 52% 40%, 49% 100%, 46% 40%, 43% 100%, 40% 40%, 37% 100%, 34% 40%, 31% 100%, 28% 40%, 25% 100%, 22% 40%, 19% 100%, 16% 40%, 13% 100%, 10% 40%, 7% 100%, 4% 40%, 0 100%);
+    opacity: .9;
+}
+.papel {
+    animation: sway 7s ease-in-out infinite alternate;
+    transform-origin: top;
+}
+@keyframes sway {
+    from {
+        transform: skewX(-.8deg);
+    }
+    to {
+        transform: skewX(.8deg);
+    }
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--neg);
+    border-bottom: 3px solid var(--nar);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 10;
+}
+.logo {
+    font-size: 1.3rem;
+    color: var(--ora);
+    cursor: pointer;
+    font-weight: bold;
+}
+nav {
+    display: flex;
+}
+nav button {
+    background: none;
+    border: none;
+    color: var(--bla);
+    font: inherit;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 20px;
+}
+nav button i {
+    font-style: normal;
+    margin-right: 6px;
+}
+nav button:hover,
+nav button.on {
+    background: var(--mor2);
+    color: var(--ora);
+}
+.hbtn {
+    display: flex;
+}
+.hbtn button {
+    background: none;
+    border: none;
+    color: var(--bla);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 6px 10px;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 60px auto 40px;
+    padding: 0 16px;
+}
+.page {
+    display: none;
+}
+.page:not(#inicio) {
+    max-width: 1000px;
+    margin-inline: auto;
+}
+.page.active {
+    display: block;
+    animation: entrar .5s;
+}
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 18px;
+    margin-top: 12px;
+}
+.info,
+.stage {
+    background: rgba(19, 10, 28, .7);
+    border: 2px solid var(--mor2);
+    border-radius: 18px;
+    padding: 18px;
+    line-height: 1.5;
+    backdrop-filter: blur(8px);
+}

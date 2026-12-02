@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Juegos Tradicionales</title>
+
+    <!-- Aplica el tema guardado antes de pintar la página  -->
+    <script>
+        try {
+            var ajustes = JSON.parse(localStorage.getItem('jt') || '{}').set || {};
+            document.documentElement.dataset.tema = ajustes.tema ||
+                (matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'oscuro');
+        } catch (e) { }
+    </script>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/juegos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/tema-claro.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- Pantalla de carga -->
+    <div id="splash">
+        <div class="sp-logo">💀</div>
+        <h1>Juegos de Mi Tierra</h1>
+        <div class="sp-bar"><i></i></div>
+    </div>
+
+    <div class="papel" aria-hidden="true"></div>
+    <canvas id="amb"></canvas>
+
+    <!-- Barra superior -->
+    <header>
+        <div class="logo" data-go="inicio">💀 Juegos Tradicionales</div>
+        <nav>
+            <button data-go="inicio"><i>🏠</i><span>Inicio</span></button>
+            <button data-go="juegos"><i>🎮</i><span>Juegos</span></button>
+            <button data-go="records"><i>🏆</i><span>Récords</span></button>
+            <button data-go="linea"><i>📜</i><span>Historia</span></button>
+            <button data-go="perfil"><i>👤</i><span>Perfil</span></button>
+        </nav>
+        <div class="hbtn">
+            <button id="tema" title="Cambiar tema">☀️</button>
+            <button id="snd" title="Sonido">🔊</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- INICIO -->
+        <section id="inicio" class="page active">
+            <div class="escena">
+                <div class="estrellas"></div>
+                <div class="luna"></div>
+                <div class="vela izq"></div>
+                <div class="vela der"></div>
+
+                <div class="portada-texto">
+                    <p class="etiqueta">✦ Juegos Tradicionales ✦</p>
+                    <h1 class="titulo" id="titulo">¡Bienvenido!</h1>
+                    <p class="subtitulo">Revive los juegos tradicionales mexicanos entre diversión, aprendizaje y recuerdos.</p>
+                    <p class="maquina" id="maquina"></p>
+                    <div class="acciones">
+                        <button class="btn grande" data-go="juegos">Iniciar</button>
+                        <button class="btn grande fantasma" data-go="linea">Conoce su historia</button>
+                    </div>
+                </div>
+
+                <div class="orbita-wrap">
+                    <svg id="flor" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+                    <div class="orbita" id="orbita"></div>
+                </div>
+            </div>
+            <div id="dash" class="dash"></div>
+            <div id="destacado" class="destacado"></div>
+        </section>
+
+        <!-- MENÚ DE JUEGOS -->
+        <section id="juegos" class="page">
+            <h2>Elige tu juego</h2>
+            <div id="grid" class="grid"></div>
+        </section>
+
+        <!-- PANTALLA DE JUEGO -->
+        <section id="play" class="page">
+            <button class="btn small" data-go="juegos">← Volver</button>
+            <h2 id="gTitulo"></h2>
+            <div class="cols">
+                <aside class="info">
+                    <h3>📜 Historia</h3>
+                    <p id="gHist"></p>
+                    <h3>🎮 Cómo jugar</h3>
+                    <p id="gInst"></p>
+                    <p>Mejor puntaje: <b id="gBest">0</b></p>
+                </aside>
+                <div class="stage">
+                    <div class="ctrl">
+                        <label>Dificultad
+                            <select id="dif">
+                                <option value="0">Fácil</option>
+                                <option value="1" selected>Medio</option>
+                                <option value="2">Difícil</option>
+                            </select>
+                        </label>
+                        <label>Modo
+                            <select id="modo">
+                                <option value="1">1 jugador</option>
+                                <option value="2">2 jugadores</option>
+                            </select>
+                        </label>
+                        <input id="p2" placeholder="Nombre jugador 2" maxlength="20" hidden>
+                        <span id="turno"></span>
+                        <button class="btn small" id="fin" hidden>Terminar turno</button>
+                    </div>
+                    <div class="marcador">
+                        <button class="btn small" id="shr">📸 Compartir puntaje</button>
+                        &nbsp; Puntos: <b id="gScore">0</b>
+                    </div>
+                    <div id="stage"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RÉCORDS -->
+        <section id="records" class="page">
+            <h2>Tabla de récords</h2>
+            <div class="info">
+                <div class="ctrl">
+                    <select id="rg"></select>
+                    <select id="rd">
+                        <option value="0">Fácil</option>
+                        <option value="1" selected>Medio</option>
+                        <option value="2">Difícil</option>
+                    </select>
+                </div>
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Jugador</th><th>Puntos</th></tr>
+                    </thead>
+                    <tbody id="rtab"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- LÍNEA DEL TIEMPO -->
+        <section id="linea" class="page">
+            <h2>Línea del tiempo</h2>
+            <div id="tl" class="tl"></div>
+        </section>
+
+        <!-- PERFIL -->
+        <section id="perfil" class="page">
+            <h2>Mi perfil</h2>
+            <div id="pstats" class="dash"></div>
+            <div class="cols">
+                <div class="info perfil">
+                    <img id="avatar" alt="Foto de perfil" src="">
+                    <label class="btn small">Cargar foto<input type="file" id="foto" accept="image/*" hidden></label>
+                    <input id="nombre" placeholder="Tu nombre de usuario" maxlength="20">
+                    <button class="btn small" id="guardar">Guardar</button>
+                    <h3>👥 Amistades</h3>
+                    <div class="fila">
+                        <input id="amigo" placeholder="Nombre del amigo" maxlength="20">
+                        <button class="btn small" id="addAmigo">Agregar</button>
+                    </div>
+                    <ul id="amigos"></ul>
+                </div>
+                <div class="info">
+                    <h3>🏆 Logros</h3>
+                    <div id="logros" class="logros"></div>
+                    <h3>⭐ Mejores puntajes</h3>
+                    <ul id="mejores"></ul>
+                    <h3>⚙️ Ajustes</h3>
+                    <label class="sw"><input type="checkbox" id="smus"> Música de fondo</label>
+                    <label class="sw"><input type="checkbox" id="svoz"> Voz narradora</label>
+                    <button class="btn small" id="reset" style="margin-top:10px">Reiniciar progreso</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Catrina, la guía -->
+    <div id="guia" title="Haz click en mí">
+        <div id="burbuja">
+        </div>
+        <svg viewBox="0 0 120 150" id="cat">
+            <g class="flota">
+                <path d="M28 150Q30 106 60 102Q90 106 92 150Z" fill="#5e2a84"/>
+                <path d="M44 104Q60 122 76 104Q60 110 44 104Z" fill="#ff8a1f"/>
+                <circle cx="60" cy="130" r="3" fill="#ffb347"/>
+                <circle cx="60" cy="140" r="3" fill="#2f9e6b"/>
+                <circle cx="60" cy="68" r="34" fill="#fff7ea"/>
+                <ellipse cx="60" cy="96" rx="22" ry="6" fill="#f1dfc4" opacity=".6"/>
+                <ellipse cx="38" cy="46" rx="10" ry="4" fill="#2f9e6b" transform="rotate(-30 38 46)"/>
+                <ellipse cx="82" cy="46" rx="10" ry="4" fill="#2f9e6b" transform="rotate(30 82 46)"/>
+                <g stroke="#fff7ea" stroke-width="1.5">
+                    <circle cx="28" cy="52" r="9" fill="#ff8a1f"/>
+                    <circle cx="43" cy="39" r="10" fill="#e63e8c"/>
+                    <circle cx="60" cy="34" r="11" fill="#ffb347"/>
+                    <circle cx="77" cy="39" r="10" fill="#ff8a1f"/>
+                    <circle cx="92" cy="52" r="9" fill="#e63e8c"/>
+                </g>
+                <g fill="#fff7ea">
+                    <circle cx="43" cy="39" r="3"/>
+                    <circle cx="60" cy="34" r="3.5"/>
+                    <circle cx="77" cy="39" r="3"/>
+                </g>
+                <path d="M60 50l3 4-3 4-3-4z" fill="#e63e8c"/>
+                <g class="ojos">
+                    <circle cx="47" cy="72" r="12" fill="none" stroke="#ff8a1f" stroke-width="2"/>
+                    <circle cx="73" cy="72" r="12" fill="none" stroke="#ff8a1f" stroke-width="2"/>
+                    <circle cx="47" cy="72" r="9" fill="#3b1553"/>
+                    <circle cx="73" cy="72" r="9" fill="#3b1553"/>
+                    <circle cx="44" cy="69" r="3" fill="#fff"/>
+                    <circle cx="70" cy="69" r="3" fill="#fff"/>
+                    <circle cx="51" cy="76" r="1.5" fill="#fff"/>
+                    <circle cx="77" cy="76" r="1.5" fill="#fff"/>
+                </g>
+                <ellipse cx="34" cy="86" rx="6" ry="4" fill="#ff9ec4" opacity=".75"/>
+                <ellipse cx="86" cy="86" rx="6" ry="4" fill="#ff9ec4" opacity=".75"/>
+                <path d="M57 83h6l-3 4z" fill="#3b1553"/>
+                <path d="M47 92Q60 104 73 92" stroke="#3b1553" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M53 96v4M60 98v4M67 96v4" stroke="#3b1553" stroke-width="1.5"/>
+                <g class="mano">
+                    <circle cx="98" cy="116" r="8" fill="#fff7ea" stroke="#5e2a84" stroke-width="2"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <div id="toast"></div>
+
+    <!-- Núcleo de la aplicación -->
+    <script src="js/utilidades.js"></script>
+    <script src="js/estado.js"></script>
+    <script src="js/registro.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/escenario.js"></script>
+    <script src="js/ambiente.js"></script>
+    <script src="js/guia.js"></script>
+
+    <!-- Archivo por juego -->
+    <script src="js/trompo.js"></script>
+    <script src="js/canicas.js"></script>
+    <script src="js/balero.js"></script>
+    <script src="js/cuerda.js"></script>
+    <script src="js/loteria.js"></script>
+    <script src="js/avioncito.js"></script>
+    <script src="js/pinata.js"></script>
+    <script src="js/escondidas.js"></script>
+    <script src="js/matatena.js"></script>
+
+    <!-- Pantallas y funciones -->
+    <script src="js/navegacion.js"></script>
+    <script src="js/progreso.js"></script>
+    <script src="js/records.js"></script>
+    <script src="js/modos.js"></script>
+    <script src="js/victoria.js"></script>
+    <script src="js/compartir.js"></script>
+    <script src="js/perfil.js"></script>
+    <script src="js/linea-tiempo.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/inicio.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

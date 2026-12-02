@@ -1,0 +1,133 @@
+/* ===== JUEGOS: menú, pantalla de juego y lotería ===== */
+
+/* --- menú "Elige tu juego" --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+}
+.card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(94, 42, 132, .55), rgba(19, 10, 28, .85));
+    border: 2px solid var(--ver);
+    border-radius: 18px;
+    padding: 22px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: .25s;
+}
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--nar);
+    box-shadow: 0 8px 24px rgba(255, 138, 31, .4);
+}
+.card .e {
+    font-size: 3rem;
+}
+.card h3 {
+    margin: 8px 0 0;
+}
+.card small {
+    display: block;
+    opacity: .75;
+    margin-top: 4px;
+}
+.new {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--mag);
+    font-size: .6rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* --- pantalla de juego --- */
+.ctrl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: .9rem;
+    margin-bottom: 6px;
+}
+.ctrl input {
+    width: 150px;
+    margin: 0;
+}
+#turno {
+    flex: 1;
+    min-width: 150px;
+    color: var(--ora);
+}
+.marcador {
+    text-align: right;
+    font-size: 1.2rem;
+    color: var(--ora);
+}
+canvas {
+    width: 100%;
+    display: block;
+    margin-top: 8px;
+    border: 2px solid var(--nar);
+    border-radius: 12px;
+    background: linear-gradient(#2a1240, #4a2a1a);
+    touch-action: none;
+}
+
+/* --- lotería --- */
+.tabla {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+.carta {
+    position: relative;
+    background: linear-gradient(#fffdf6, #f3e3c3);
+    color: var(--neg);
+    border: 2px solid var(--ver);
+    border-radius: 8px;
+    padding: 6px 2px;
+    text-align: center;
+    font-size: .75rem;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+.carta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+}
+.carta .e {
+    display: block;
+    font-size: 2rem;
+}
+.carta.on::after {
+    content: '';
+    position: absolute;
+    inset: 30%;
+    border-radius: 50%;
+    background: radial-gradient(#7a4a2a, #3b2414);
+    box-shadow: 0 2px 5px #000;
+}
+.actual {
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--bla);
+    color: var(--neg);
+    text-align: center;
+    font-size: 1.1rem;
+}
+.actual .e {
+    display: block;
+    font-size: 3.5rem;
+    animation: aparecer .5s;
+}
+@keyframes aparecer {
+    from {
+        transform: scale(.3) rotate(-15deg);
+        opacity: 0;
+    }
+}
